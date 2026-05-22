@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxe — Premium E-Commerce</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="logo">Luxe<span class="logo-dot">.</span></div>
+
+    <div class="header-search">
+      <span class="search-icon">🔍</span>
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Search products, categories…"
+        autocomplete="off"
+      />
+    </div>
+
+    <button class="cart-toggle" onclick="toggleCartPanel()">
+      🛒 Cart
+      <span class="cart-badge" id="cart-badge">0</span>
+    </button>
+  </header>
+
+  <!-- ===== PAGE WRAPPER ===== -->
+  <div class="page-wrapper">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Categories</div>
+        <button class="category-btn active" data-category="All">
+          <span class="category-icon">🛍️</span> All Products
+        </button>
+        <button class="category-btn" data-category="Electronics">
+          <span class="category-icon">⚡</span> Electronics
+        </button>
+        <button class="category-btn" data-category="Fashion">
+          <span class="category-icon">👗</span> Fashion
+        </button>
+        <button class="category-btn" data-category="Home">
+          <span class="category-icon">🏠</span> Home & Kitchen
+        </button>
+      </div>
+
+      <div class="sidebar-section price-section">
+        <div class="sidebar-label">Price Range</div>
+        <label>
+          Max price
+          <span id="price-label">Up to $1000</span>
+        </label>
+        <input
+          type="range"
+          id="price-range"
+          min="30"
+          max="1000"
+          value="1000"
+          step="10"
+        />
+      </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+      <div class="content-header">
+        <h2>Our Products</h2>
+        <span class="product-count" id="product-count">12 products</span>
+      </div>
+      <div class="products-grid" id="products-grid"></div>
+    </main>
+
+    <!-- ===== CART PANEL ===== -->
+    <aside class="cart-panel" id="cart-panel">
+      <div class="cart-header">
+        <div>
+          <div class="cart-title">Your Cart</div>
+          <div class="cart-count-label" id="cart-count-label">0 items</div>
+        </div>
+      </div>
+
+      <div class="cart-items" id="cart-items"></div>
+
+      <div class="cart-empty" id="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <p>Your cart is empty.<br/>Add some products!</p>
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span class="cart-total-label">Total</span>
+          <span class="cart-total" id="cart-total">$0.00</span>
+        </div>
+        <button class="checkout-btn" id="checkout-btn" disabled>
+          Proceed to Checkout →
+        </button>
+      </div>
+    </aside>
+
+  </div><!-- /page-wrapper -->
+
+  <!-- ===== CHECKOUT MODAL ===== -->
+  <div class="modal-overlay" id="checkout-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Checkout</h2>
+        <button class="close-modal" id="close-modal">✕</button>
+      </div>
+
+      <div id="checkout-form-wrap">
+        <div class="modal-body">
+
+          <!-- Order Summary -->
+          <div class="section-label">Order Summary</div>
+          <div class="order-summary" id="checkout-summary"></div>
+
+          <!-- Payment Form -->
+          <form id="checkout-form" novalidate>
+            <div class="section-label">Personal Details</div>
+
+            <div class="form-group">
+              <label for="full-name">Full Name</label>
+              <input type="text" id="full-name" placeholder="John Doe" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="john@example.com" required />
+            </div>
+
+            <div class="section-label" style="margin-top: 1.25rem;">Payment Details</div>
+            <div class="card-icons">
+              <span class="card-icon">VISA</span>
+              <span class="card-icon">MC</span>
+              <span class="card-icon">AMEX</span>
+            </div>
+
+            <div class="form-group">
+              <label for="card-number">Card Number</label>
+              <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19" required />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="card-expiry">Expiry</label>
+                <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5" required />
+              </div>
+              <div class="form-group">
+                <label for="card-cvv">CVV</label>
+                <input type="text" id="card-cvv" placeholder="123" maxlength="4" required />
+              </div>
+            </div>
+
+            <button type="submit" class="pay-btn" id="pay-btn">
+              Pay Now 🔒
+            </button>
+            <p class="secure-note">🔒 Your payment info is demo-only and never stored.</p>
+          </form>
+
+        </div>
+      </div>
+
+      <!-- Success Screen -->
+      <div class="payment-success" id="payment-success">
+        <div class="success-icon">✓</div>
+        <div class="success-title">Payment Successful!</div>
+        <p class="success-sub">
+          Thank you for your order! A confirmation has been sent to your email.
+          Your items will be delivered within 3–5 business days.
+        </p>
+        <button class="success-close-btn" onclick="closeCheckout()">Continue Shopping</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/products-render.js"></script>
+  <script src="js/checkout.js"></script>
+  <script>
+    // Init
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      initFilters();
+      initCheckout();
+      renderCart();
+
+      // Update cart count label
+      const origUpdateCartBadge = updateCartBadge;
+      window.updateCartBadge = function() {
+        origUpdateCartBadge();
+        const count = getCartCount();
+        document.getElementById('cart-count-label').textContent =
+          `${count} item${count !== 1 ? 's' : ''}`;
+      };
+    });
+
+    // Mobile cart toggle
+    function toggleCartPanel() {
+      const panel = document.getElementById('cart-panel');
+      panel.classList.toggle('open');
+    }
+
+    // Close cart panel on outside click (mobile)
+    document.addEventListener('click', e => {
+      const panel = document.getElementById('cart-panel');
+      const toggle = document.querySelector('.cart-toggle');
+      if (window.innerWidth <= 900 &&
+          panel.classList.contains('open') &&
+          !panel.contains(e.target) &&
+          !toggle.contains(e.target)) {
+        panel.classList.remove('open');
+      }
+    });
+  </script>
+
+</body>
+</html>
